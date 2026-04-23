@@ -1,6 +1,6 @@
 # Ulauncher Window Switcher
 
-Simple [Ulauncher](https://ulauncher.io) extension for finding and switching between open windows on Linux/X11, with support for application icons.
+Simple [Ulauncher](https://ulauncher.io) extension for finding and switching between open windows on Linux. Supports both **X11** and **Wayland (GNOME)** environments with application icons.
 
 ![screenshot](images/screenshot.png)
 
@@ -8,25 +8,22 @@ Simple [Ulauncher](https://ulauncher.io) extension for finding and switching bet
 
 ## Installation
 
-
 ### Dependencies
 
-This extension requires `wmctrl` to function. `python3-gi` (GObject Introspection) is also required, but it is already installed as a dependency of Ulauncher.
+#### X11 Sessions
+This extension requires `wmctrl` to function.
 
-On Ubuntu/Debian:
-```bash
-sudo apt install wmctrl
-```
+- **Ubuntu/Debian**: `sudo apt install wmctrl`
+- **Fedora**: `sudo dnf install wmctrl`
+- **Arch Linux**: `sudo pacman -S wmctrl`
 
-On Fedora:
-```bash
-sudo dnf install wmctrl
-```
+#### Wayland Sessions (GNOME only)
+Wayland's security model prevents standard applications from listing other windows. To use this extension on Wayland, you must install the **window-calls** GNOME Shell extension:
 
-On Arch Linux:
-```bash
-sudo pacman -S wmctrl
-```
+1. Install [window-calls](https://extensions.gnome.org/extension/4724/window-calls/) from GNOME Extensions.
+2. Ensure the extension is enabled in your system's Extensions app.
+
+> **Note:** It is highly recommended to **restart Ulauncher** after installing the dependencies or the extension itself to ensure all components are correctly detected.
 
 ### Via Ulauncher Interface
 1. Open Ulauncher Settings -> Extensions -> Add extension.
@@ -48,11 +45,11 @@ sudo pacman -S wmctrl
 
 ## Features
 
+- **Multi-Environment Support**: Works on both traditional **X11** sessions (via `wmctrl`) and modern **Wayland** sessions (via GNOME Shell extensions).
 - **Intuitive Search**: Find windows by searching for their **title** or the **application name**.
 - **Smart Icons**: Automatically resolves and displays the correct application icon using your system GTK icon theme.
-- **Workspace Awareness**: Shows exactly which workspace each window is on, with windows grouped by workspace.
-- **Clean Interface**: Automatically filters out system windows (like desktop icons or panels) and Ulauncher itself.
-- **Fast and Lightweight**: Uses `wmctrl` for high-performance window management.
+- **Workspace Awareness**: Shows exactly which workspace each window is on.
+- **Clean Interface**: Automatically filters out system windows and Ulauncher itself.
 
 ## Usage
 
