@@ -1,7 +1,7 @@
 {
   "required_api_version": "^2.0.0",
   "name": "Window Switcher",
-  "description": "Find and switch between open windows (X11 and Wayland/GNOME) with support for application icons",
+  "description": "Switch between open windows (X11 & Wayland/GNOME) with native GTK icon support",
   "developer_name": "Claudio Sanches",
   "icon": "images/icon.svg",
   "options": {
