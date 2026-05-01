@@ -1,6 +1,8 @@
-# Ulauncher Window Switcher
+# Ulauncher GNOME Window Switcher
 
-Simple [Ulauncher](https://ulauncher.io) extension for finding and switching between open windows on Linux. Supports both **X11** and **Wayland (GNOME)** environments with application icons.
+[Ulauncher](https://ulauncher.io) extension for finding and switching between open windows in **GNOME** sessions. It supports **GNOME on X11** and **GNOME on Wayland**, with application icons resolved from your GTK icon theme.
+
+This extension is GNOME-focused. It uses GTK 3/Gio for icon handling and GNOME Shell's D-Bus API for Wayland support, so other desktop environments are not supported.
 
 ![screenshot](images/screenshot.png)
 
@@ -10,15 +12,22 @@ Simple [Ulauncher](https://ulauncher.io) extension for finding and switching bet
 
 ### Dependencies
 
-#### X11 Sessions
-This extension requires `wmctrl` to function.
+#### GNOME and GTK Runtime
+The extension expects a GNOME desktop session and the GTK 3 Python bindings used by Ulauncher extensions.
+
+- **Ubuntu/Debian**: `sudo apt install python3-gi gir1.2-gtk-3.0`
+- **Fedora**: `sudo dnf install python3-gobject gtk3`
+- **Arch Linux**: `sudo pacman -S python-gobject gtk3`
+
+#### GNOME on X11
+This extension requires `wmctrl` to list and activate windows in X11 sessions.
 
 - **Ubuntu/Debian**: `sudo apt install wmctrl`
 - **Fedora**: `sudo dnf install wmctrl`
 - **Arch Linux**: `sudo pacman -S wmctrl`
 
-#### Wayland Sessions (GNOME only)
-Wayland's security model prevents standard applications from listing other windows. To use this extension on Wayland, you must install the **window-calls** GNOME Shell extension:
+#### GNOME on Wayland
+Wayland's security model prevents standard applications from listing other windows. To use this extension on GNOME Wayland, install the **window-calls** GNOME Shell extension:
 
 1. Install [window-calls](https://extensions.gnome.org/extension/4724/window-calls/) from GNOME Extensions.
 2. Ensure the extension is enabled in your system's Extensions app.
@@ -45,7 +54,7 @@ Wayland's security model prevents standard applications from listing other windo
 
 ## Features
 
-- **Multi-Environment Support**: Works on both traditional **X11** sessions (via `wmctrl`) and modern **Wayland** sessions (via GNOME Shell extensions).
+- **GNOME X11 and Wayland Support**: Works with GNOME X11 sessions via `wmctrl` and GNOME Wayland sessions via the `window-calls` GNOME Shell extension.
 - **Intuitive Search**: Find windows by searching for their **title** or the **application name**.
 - **Smart Icons**: Automatically resolves and displays the correct application icon using your system GTK icon theme.
 - **Workspace Awareness**: Shows exactly which workspace each window is on.

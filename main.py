@@ -1,5 +1,5 @@
 """
-Ulauncher extension for switching between open windows (X11 and Wayland/GNOME).
+Ulauncher extension for switching between open GNOME windows on X11 and Wayland.
 """
 
 import json
@@ -211,7 +211,7 @@ class GnomeWaylandProvider(WindowProvider):
 
 class WindowSwitcherExtension(Extension):
     """
-    Main extension class for Window Switcher.
+    Main extension class for GNOME Window Switcher.
     """
 
     def __init__(self):
